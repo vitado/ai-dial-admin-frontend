@@ -1,4 +1,4 @@
-FROM node:24.22.2-alpine3.24 AS base
+FROM node:24.22.2-alpine3.24@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS base
 
 # Pin npm for builds; remove its bundled dependencies from the final image below.
 RUN apk upgrade --no-cache libcrypto3 libssl3 zlib \
