@@ -13,7 +13,10 @@ on:
       dry-run:
         description: "Compute and verify, write nothing"
         type: boolean
-        default: false
+        default: true
+      dev-branch:
+        description: "Branch the picks come from (coverage fixtures)"
+        default: development
 
 permissions:
   contents: read
@@ -25,16 +28,15 @@ permissions:
 
 jobs:
   backport:
-    uses: vitado/sca-backport-lab/.github/workflows/sca_backport.yml@d49940dd80543dad0a5839b036c5af6cc9d64ac7
+    uses: vitado/sca-backport-lab/.github/workflows/sca_backport.yml@36e62d03194fd69d84fd3798c583d59f658a4222
     with:
       lines: ${{ inputs.lines }}
       force: ${{ inputs.force || false }}
-      dry-run: ${{ inputs.dry-run || false }}
+      dry-run: ${{ inputs.dry-run }}
+      dev-branch: ${{ inputs.dev-branch }}
       app-slug: vitado-sca-fix-test
       app-client-id: ${{ vars.APP_CLIENT_ID }}
     secrets:
       app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-      GPR_USERNAME: ${{ secrets.GPR_USERNAME }}
-      GPR_PASSWORD: ${{ secrets.GPR_PASSWORD }}
       BASE_REGISTRY_USER: ${{ secrets.BASE_REGISTRY_USER }}
       BASE_REGISTRY_PASSWORD: ${{ secrets.BASE_REGISTRY_PASSWORD }}
