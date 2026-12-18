@@ -1,4 +1,4 @@
-FROM node:24.22.2-alpine3.24@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS base
+FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS base
 
 # Pin npm for builds; remove its bundled dependencies from the final image below.
 RUN apk upgrade --no-cache busybox busybox-binsh libcrypto3 libssl3 ssl_client zlib \
